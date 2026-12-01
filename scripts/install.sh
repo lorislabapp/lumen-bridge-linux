@@ -102,6 +102,8 @@ Description=Lumen Bridge — forwards Frigate detection events to the Lumen apps
 Documentation=https://github.com/lorislabapp/lumen-bridge-linux
 After=network-online.target
 Wants=network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=10
 
 [Service]
 Type=simple
@@ -127,8 +129,6 @@ SystemCallArchitectures=native
 SystemCallFilter=@system-service
 Restart=on-failure
 RestartSec=10
-StartLimitIntervalSec=120
-StartLimitBurst=10
 
 [Install]
 WantedBy=multi-user.target
